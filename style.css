@@ -1,0 +1,57 @@
+:root {
+    --primary: #2C3E50;
+    --secondary: #18BC9C;
+    --accent: #F39C12;
+    --font-family: Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    scroll-behavior: smooth;
+}
+
+.bg-primary { background-color: var(--primary) !important; }
+.text-accent { color: var(--accent) !important; }
+
+.banner-img { width: 100%; height: 400px; object-fit: cover; }
+
+.service-card, .team-card, .testimonial-card, .contact-card {
+    transition: transform 0.3s;
+}
+.service-card:hover, .team-card:hover, .contact-card:hover {
+    transform: scale(1.05);
+}
+
+.rainbow-border {
+    border: 3px solid transparent;
+    background-image: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    background-size: 300% 300%;
+    animation: rainbow 6s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.heartbeat {
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.carousel-control-prev, .carousel-control-next {
+    width: 5%; top: 50%; transform: translateY(-50%);
+}
+.carousel-control-prev { left: -8%; }
+.carousel-control-next { right: -8%; }
+
+@media (max-width: 768px) {
+    .banner-img { height: 250px; }
+    .carousel-control-prev { left: 0; }
+    .carousel-control-next { right: 0; }
+}
